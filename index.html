@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Password Generator</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <main>
+        <h1>Password Generator</h1>
+        <form id="password-form" aria-describedby="password-form-description">
+            <p id="password-form-description" class="full-width"> Choose length and character sets, then click Generate.</p>
+            <div class="form-group">
+                <label for="length">Password length</label>
+                <input type="number" id="length" name="length" min="4" max="256" value="16" required aria-describedby="length-help"/>
+                <small id="length-help">Enter a value between 4 and 256.</small>
+            </div>
+            <fieldset>
+                <legend>Include characters</legend>
+                <div>
+                    <input type="checkbox" id="lowercase" name="lowercase" checked/>
+                    <label for="lowercase">Lowercase (a-z)</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="uppercase" name="uppercase" checked/>
+                    <label for="uppercase">Uppercase (A-Z)</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="numbers" name="numbers" checked/>
+                    <label for="numbers">Numbers (0-9)</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="symbols" name="symbols"/>
+                    <label for="symbols">Symbols (e.g. !@#$%)</label>
+                </div>
+            </fieldset>
+            <fieldset>
+                <legend>Options</legend>
+                <div>
+                    <input type="checkbox" id="exclude-similar" name="exclude-similar"/>
+                    <label for="exclude-similar">Exclude similar characters (i, l, 1, O, 0)</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="exclude-ambiguous" name="exclude-ambiguous"/>
+                    <label for="exclude-ambiguous">Exclude ambiguous symbols ({}[]()/\'"`~,;:.<>)</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="avoid-duplicates" name="avoid-duplicates"/>
+                    <label for="avoid-duplicates">Avoid duplicate characters</label>
+                </div>
+            </fieldset>
+            <div class="form-actions">
+                <button type="button" id="generate-button">Generate</button>
+                <!-- The Reset button uses the browser's built-in form reset behavior.
+                    No JavaScript needed - it automatically restores all form fields
+                    to their initial HTML values (as defined by 'value' or 'checked'). -->
+                <button type="reset" id="reset-button">Reset</button>
+            </div>
+        </form>
+        <section id="password-section" aria-labelledby="result-heading">
+            <h2 id="result-heading">Generated password</h2>
+            <label for="password-output" class="visually-hidden">Password output</label>
+            <input type="text" id="password-output" readonly aria-live="polite" value=""/>
+            <div class="password-buttons">
+                <button type="button" id="copy-button">Copy</button>
+                <button type="button" id="download-button">Download (.txt)</button>
+            </div>
+            <p id="strength" aria-hidden="true"></p>
+            <p id="entropy" aria-hidden="true"></p>
+        </section>
+        <section aria-labelledby="tips-heading">
+            <h3 id="tips-heading">Tips</h3>
+            <ul>
+                <li>Longer passwords are usually stronger than more complex but shorter ones.</li>
+                <li>Consider using a password manager if you need to store passwords securely.</li>
+            </ul>
+        </section>
+    </main>
+    <script src="index.js" defer></script>
+</body>
+
+</html>

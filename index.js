@@ -7,7 +7,7 @@ const fields = {
 // Calculates the estimated entropy (in bits) of a password
 const calculateEntropy = (password, pool) => {
     if (!password || !pool || pool.length === 0) return 0
-    
+
     const poolSize = pool.length
     // Calculate estimated password entropy in bits
     // entropy = length of password * log2(possible characters per position)
@@ -39,16 +39,16 @@ const renderStrength = (password, pool) => {
 // Allows the user to download the generated password as a .txt file
 const downloadPassword = () => {
     const password = fields.passwordOutput.value
-    
+
     if (!password) {
         alert(`No password to download!`)
         return
     }
-    
+
     // Create a plain text Blob containing the password
     // This can be used to download the password as a .txt file
-    const blob = new Blob([password], {type: `text/plain`})
-    
+    const blob = new Blob([password], { type: `text/plain` })
+
     const a = document.createElement(`a`)
     // Create a temporary URL for the blob and assign it to the link
     // Clicking the link will download the blob as a file
@@ -67,12 +67,12 @@ downloadButton.addEventListener(`click`, downloadPassword)
 // Copies the password to the clipboard
 const copyPassword = () => {
     const password = fields.passwordOutput.value
-    
+
     if (!password) {
         alert(`No password to copy!`)
         return
     }
-    
+
     navigator.clipboard.writeText(password)
         .then(() => {
             alert(`Password copied to clipboard!`)
@@ -93,10 +93,10 @@ const renderPassword = password => fields.passwordOutput.value = password
 // Generates a password of specified length using the given character pool
 const fillPassword = (maxLength, pool) => {
     if (!pool || pool.length === 0) return ``
-    
+
     let password = ``
     const poolLength = pool.length
-    
+
     for (let index = 0; index < maxLength; index++) {
         // Generates a cryptographically secure random 32-bit integer,
         // then uses the modulo operator (%) to scale it to a valid
@@ -104,21 +104,21 @@ const fillPassword = (maxLength, pool) => {
         const randomIndex = crypto.getRandomValues(new Uint32Array(1))[0] % poolLength
         password += pool[randomIndex]
     }
-    
+
     return password
 }
 
 // Filters pool to avoid duplicate characters if option is enabled
 const avoidDuplicatesHandler = (pool, avoidDuplicates, maxLength) => {
     if (!avoidDuplicates) return pool
-    
+
     const uniquePool = [...new Set(pool)]
-    
+
     if (maxLength > uniquePool.length) {
         alert(`Cannot generate password: maxLength (${maxLength}) exceeds number of unique characters available (${uniquePool.length})`)
         return null
     }
-    
+
     return uniquePool
 }
 
@@ -150,11 +150,11 @@ const generatePool = ruleset => {
         // (keeps only characters that are NOT similar-looking)
         poolArray = poolArray.filter(character => !similar.has(character))
     }
-    
+
     if (ruleset['exclude-ambiguous']) {
         poolArray = poolArray.filter(character => !ambiguous.has(character))
     }
-    
+
     return poolArray
 }
 
@@ -162,12 +162,12 @@ const generatePool = ruleset => {
 const generatePassword = ruleset => {
     let maxLength = Number(ruleset.length)
     let avoidDuplicates = ruleset['avoid-duplicates']
-    
+
     let pool = generatePool(ruleset)
-    
+
     pool = avoidDuplicatesHandler(pool, avoidDuplicates, maxLength)
     if (!pool) return
-    
+
     let password = fillPassword(maxLength, pool)
     renderPassword(password)
     renderStrength(password, pool)
